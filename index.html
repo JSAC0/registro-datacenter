@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Registro Ingreso Cuartos de Equipo CACOM-1</title>
+
+<style>
+
+body{
+background:#0a192f;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+.container{
+width:350px;
+margin:auto;
+background:#112240;
+padding:20px;
+border-radius:10px;
+margin-top:40px;
+}
+
+select,input,button{
+width:100%;
+padding:10px;
+margin:6px;
+border-radius:6px;
+border:none;
+}
+
+button{
+background:#00c8ff;
+color:white;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Registro de Acceso a Datacenter</h2>
+
+<div class="container">
+
+<select id="nombre">
+
+<option>CT Tabares Zapata Veronica</option>
+<option>ST Agressoth Cardona Jassir</option>
+<option>ST Cruz Reinoso Juan José</option>
+<option>T1 Paipilla Rodriguez German</option>
+<option>T1 Vidal Jhoiner Alexander</option>
+<option>T4 Romero Beron Oscar</option>
+<option>AT Cala Guerrero Cristian</option>
+<option>TS18 Fredy Hernandez</option>
+
+</select>
+
+
+<select id="datacenter">
+
+<option>Ingeniería</option>
+<option>ACCOFA</option>
+<option>Tanques y Perchas</option>
+<option>ESRAY</option>
+<option>ESM</option>
+<option>ESIMA</option>
+
+</select>
+
+<select id="actividad">
+
+<option>Revista</option>
+<option>Acompañamiento</option>
+<option>Mantenimiento</option>
+<option>Otros</option>
+
+</select>
+
+<input id="obs" placeholder="Observaciones">
+
+<button onclick="registrar()">Registrar ingreso</button>
+
+</div>
+
+<script>
+
+const API="https://script.google.com/macros/s/AKfycbxh0Q48IGgdbT8-xlHX5MDcoEj0lDpkLLOg8ICiCXQeuKSYBKIp2Ae-XidxsokBBpMX2A/exec";
+
+function registrar(){
+
+fetch(API,{
+method:"POST",
+body:JSON.stringify({
+
+nombre:document.getElementById("nombre").value,
+datacenter:document.getElementById("datacenter").value,
+actividad:document.getElementById("actividad").value,
+observaciones:document.getElementById("obs").value
+
+})
+
+})
+
+alert("Ingreso registrado correctamente")
+
+}
+
+</script>
+
+</body>
+
+</html>
